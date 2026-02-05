@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>BME280 Readings</title>
+    <link rel="stylesheet"
+          href="https://use.fontawesome.com/releases/v5.7.2/css/all.css"
+          integrity="sha384-fnmOCqbTlWIlj8LyTjo7mOUStjsKC4pOpQbqyi7RrhN7udi9RwhKkMHpvLbHG9Sr"
+          crossorigin="anonymous">
+    <style>
+        html {
+            font-family: Arial, Helvetica, sans-serif;
+            display: inline-block;
+            margin: 0 auto;
+            text-align: center;
+        }
+
+        h2 {
+            font-size: 2.0rem;
+            color: #059e8a;
+        }
+
+        p {
+            font-size: 2.5rem;
+        }
+
+        .units {
+            font-size: 2.0rem;
+            color: green;
+        }
+
+        .bme280-labels {
+            color: blue;
+            font-size: 2.0rem;
+            padding-bottom: 15px;
+        }
+
+        .value {
+            color: red;
+            font-size: 2.0rem;
+        }
+
+        .auther {
+            color: magenta;
+            font-size: 1.5rem;
+        }
+        .location {
+            color: brown;
+            font-size: 1.3rem;
+        }
+        .date {
+            color: mediumblue;
+            font-size: 1.5rem;
+        }
+    </style>
+
+</head>
+<body>
+<h2>BME280 WEB APP</h2>
+<p>
+    <i class="fas fa-thermometer-half" style="color:#059e8a;"></i>
+    <span class="bme280-labels">Temperature:</span>
+    <span class="value" id="temperature">22 &#8451;</span>
+    <span class="units">&#8451;</span>
+</p>
+<p>
+    <i class="fas fa-tint" style="color:#00add6;"></i>
+    <span class="bme280-labels">Humidity:</span>
+    <span class="value" id="humidity">10 %</span>
+    <span class="units">%</span>
+</p>
+<p>
+    <span class="bme280-labels">Pressure:</span>
+    <span class="value" id="pressure">101900 Pa</span>
+    <span class="units">Pa</span>
+</p>
+<p>
+    <span class="bme280-labels">Altitude:</span>
+    <span class="value" id="altitude">50 m</span>
+    <span class="units">m</span>
+</p>
+<p>
+    <span class="auther">Designed by Jingen Qian</span>
+</p>
+<p>
+    <span class="location">FREMONT, CALIFORNIA</span>
+</p>
+<p>
+    <span class="date">02/05/2026</span>
+</p>
+
+<!-- the scripts for products you want to access must be added-->
+<script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/8.6.8/firebase-database.js"></script>
+<script type="module">
+    // Import the functions you need from the SDKs you need
+    import {
+        initializeApp
+    } from "https://www.gstatic.com/firebasejs/9.20.0/firebase-app.js";
+    // TODO: Add SDKs for Firebase products that you want to use
+    // https://firebase.google.com/docs/web/setup#available-libraries
+
+    // Your web app's Firebase configuration here (Do not use the existing configuration)
+    const firebaseConfig = {
+        apiKey: "AIzaSyAqZftOmW3F90wab-dHktZ7owLC9Gy248c",
+        authDomain: "house-monitoring-6255a.firebaseapp.com",
+        databaseURL: "https://house-monitoring-6255a-default-rtdb.firebaseio.com",
+        projectId: "house-monitoring-6255a",
+        storageBucket: "house-monitoring-6255a.firebasestorage.app",
+        messagingSenderId: "714322585242",
+        appId: "1:714322585242:web:16cd78ef27da08c1a66123",
+        measurementId: "G-B3TTFBKX6V"
+    };
+
+    // Initialize Firebase
+    firebase.initializeApp(firebaseConfig);
+
+    // getting reference to the database
+    var database = firebase.database();
+
+    //getting reference to the data we want
+    var dataRef1 = database.ref('HOUSE/2-Temperature');
+    var dataRef2 = database.ref('HOUSE/3-Humidity');
+    var dataRef3 = database.ref('HOUSE/4-Pressure');
+    var dataRef4 = database.ref('HOUSE/5-Altitude');
+
+    //fetch the data
+    dataRef1.on('value', function (getdata1) {
+        var temp = getdata1.val();
+        document.getElementById('temperature').innerHTML = temp;
+    })
+    dataRef2.on('value', function (getdata2) {
+        var humi = getdata2.val();
+        document.getElementById('humidity').innerHTML = humi;
+    })
+    dataRef3.on('value', function (getdata3) {
+        var pres = getdata3.val();
+        document.getElementById('pressure').innerHTML = pres;
+    })
+    dataRef4.on('value', function (getdata4) {
+        var alti = getdata4.val();
+        document.getElementById('altitude').innerHTML = alti;
+    })
+</script>
+</body>
+</html>
